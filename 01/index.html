@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>織田工坊 │ 織品設計專屬訂製</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --brand-gold: #c4a484;
+            --brand-dark: #2d2d2d;
+            --brand-bg: #fcfaf7;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--brand-bg);
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+
+        /* 分頁切換動畫 */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link.active {
+            color: var(--brand-gold);
+            font-weight: 700;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--brand-gold);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('img/0_1.bmp');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 導覽列 -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <button onclick="showPage('home')" class="focus:outline-none">
+                        <img src="img/0_2.bmp" alt="織田工坊 Logo" class="h-10 md:h-12 w-auto" onerror="this.src='https://via.placeholder.com/150x50?text=Orita+Logo'">
+                    </button>
+                </div>
+                
+                <!-- 桌面版選單 -->
+                <div class="hidden md:flex space-x-6 lg:space-x-10 font-medium text-gray-700">
+                    <button onclick="showPage('philosophy')" class="nav-link relative py-2 transition-all">織田理念</button>
+                    <button onclick="showPage('news')" class="nav-link relative py-2 transition-all">最新消息</button>
+                    <button onclick="showPage('portfolio')" class="nav-link relative py-2 transition-all">作品櫥窗</button>
+                    <button onclick="showPage('process')" class="nav-link relative py-2 transition-all">訂製流程</button>
+                    <button onclick="showPage('order')" class="nav-link relative py-2 transition-all">產品訂購</button>
+                    <button onclick="showPage('knowledge')" class="nav-link relative py-2 transition-all">織品小常識</button>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 行動版選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-3 shadow-lg">
+            <button onclick="showPage('philosophy')" class="block w-full text-left px-4 py-2 hover:bg-stone-50 rounded">織田理念</button>
+            <button onclick="showPage('news')" class="block w-full text-left px-4 py-2 hover:bg-stone-50 rounded">最新消息</button>
+            <button onclick="showPage('portfolio')" class="block w-full text-left px-4 py-2 hover:bg-stone-50 rounded">作品櫥窗</button>
+            <button onclick="showPage('process')" class="block w-full text-left px-4 py-2 hover:bg-stone-50 rounded">訂製流程</button>
+            <button onclick="showPage('order')" class="block w-full text-left px-4 py-2 hover:bg-stone-50 rounded">產品訂購</button>
+            <button onclick="showPage('knowledge')" class="block w-full text-left px-4 py-2 hover:bg-stone-50 rounded">織品小常識</button>
+        </div>
+    </nav>
+
+    <!-- 主內容區塊 -->
+    <main class="flex-grow">
+        
+        <!-- 0. 首頁分頁 -->
+        <section id="home" class="page-content active h-[80vh] flex items-center justify-center text-center text-white hero-bg">
+            <div class="px-6 max-w-5xl">
+                <h1 class="text-4xl md:text-7xl font-bold mb-8 tracking-[0.2em]">織田工坊</h1>
+                <div class="h-px w-24 bg-white mx-auto mb-8"></div>
+                <p class="text-xl md:text-3xl leading-relaxed mb-10 font-light italic">
+                    「優質的網頁文字，就像是在織布機上穿經引緯。」
+                </p>
+                <p class="text-base md:text-lg opacity-90 max-w-2xl mx-auto leading-loose hidden md:block">
+                    架構是「經線」，決定整體的穩定與骨架；內容是「緯線」，透過優化與細膩的文字編織。
+                </p>
+                <div class="mt-12 flex flex-wrap justify-center gap-4">
+                    <button onclick="showPage('philosophy')" class="bg-[#c4a484] hover:bg-[#b39373] text-white px-8 py-3 rounded-full transition shadow-xl">探索理念</button>
+                    <button onclick="showPage('portfolio')" class="bg-white/20 hover:bg-white/30 backdrop-blur-md text-white border border-white px-8 py-3 rounded-full transition">查看作品</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. 織田理念分頁 -->
+        <section id="philosophy" class="page-content py-20 px-6">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="img-container">
+                    <img src="img/1_1.bmp" alt="織田理念" onerror="this.src='https://via.placeholder.com/800x600?text=Brand+Values'">
+                </div>
+                <div class="space-y-8">
+                    <div class="inline-block text-[#c4a484] font-bold tracking-widest border-b-2 border-[#c4a484] pb-1">BRAND PHILOSOPHY</div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">織田理念</h2>
+                    <div class="text-gray-600 space-y-5 leading-loose text-lg">
+                        <p class="font-bold text-gray-900 border-l-4 border-[#c4a484] pl-4">為客戶訂製出獨顯風格的服飾，一直以來都是我們堅持的信念。</p>
+                        <p>如何讓「不想天天穿制服」的心情轉變成喜歡穿制服上班，就成為我們不斷思考的方向！我們參考國際企業與餐飲制服的多樣化，客製化出專屬的版型與剪裁。</p>
+                        <p>除了服飾，我們也將個性化設計融入各類車縫製品，如環保提袋、毛巾、布製月曆等文創商品，凸顯產業特色。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 最新消息分頁 -->
+        <section id="news" class="page-content py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-6 mb-16">
+                    <img src="img/2_1.bmp" alt="最新消息" class="h-20 w-auto" onerror="this.style.display='none'">
+                    <div>
+                        <h2 class="text-3xl font-bold">最新消息</h2>
+                        <p class="text-gray-500 mt-1">同步掌握工坊近況與季節性新品</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 flex gap-6 items-start">
+                        <div class="bg-stone-100 p-4 rounded-xl text-[#c4a484]"><i class="fas fa-calendar-check text-2xl"></i></div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-2">活動公告</h3>
+                            <p class="text-gray-500">近期將參與台中職人市集展覽，現場提供布製月曆展示與預購服務，歡迎蒞臨交流。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 flex gap-6 items-start">
+                        <div class="bg-stone-100 p-4 rounded-xl text-[#c4a484]"><i class="fas fa-sparkles text-2xl"></i></div>
+                        <div>
+                            <h3 class="font-bold text-xl mb-2">新品上市</h3>
+                            <p class="text-gray-500">2024 夏季文創環保系列提袋已上線，採用天然棉麻材質，結合獨家剪裁設計。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 作品櫥窗分頁 -->
+        <section id="portfolio" class="page-content py-20 px-6 bg-white">
+            <div class="max-w-7xl mx-auto text-center">
+                <img src="img/3_1.bmp" alt="作品櫥窗" class="mx-auto mb-10 max-h-40" onerror="this.style.display='none'">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12">作品櫥窗</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 預留作品位置 -->
+                    <div class="group relative overflow-hidden rounded-2xl bg-stone-100 aspect-video">
+                        <div class="absolute inset-0 bg-stone-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">企業制服專案</div>
+                        <img src="https://via.placeholder.com/600x400?text=Work+A" class="w-full h-full object-cover">
+                    </div>
+                    <div class="group relative overflow-hidden rounded-2xl bg-stone-100 aspect-video">
+                        <div class="absolute inset-0 bg-stone-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">文創布製月曆</div>
+                        <img src="https://via.placeholder.com/600x400?text=Work+B" class="w-full h-full object-cover">
+                    </div>
+                    <div class="group relative overflow-hidden rounded-2xl bg-stone-100 aspect-video">
+                        <div class="absolute inset-0 bg-stone-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold">餐飲品牌圍裙</div>
+                        <img src="https://via.placeholder.com/600x400?text=Work+C" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 訂製流程分頁 -->
+        <section id="process" class="page-content py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <img src="img/4_1.bmp" alt="流程" class="mx-auto mb-4 h-24" onerror="this.style.display='none'">
+                    <h2 class="text-3xl font-bold">訂製流程</h2>
+                </div>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center p-8 bg-white rounded-3xl shadow-sm">
+                        <span class="text-4xl font-bold text-[#c4a484]/30 block mb-4">01</span>
+                        <h3 class="font-bold text-xl mb-3">需求溝通</h3>
+                        <p class="text-gray-500 text-sm">了解客戶的用途與偏好的色彩與材質。</p>
+                    </div>
+                    <div class="text-center p-8 bg-white rounded-3xl shadow-sm">
+                        <span class="text-4xl font-bold text-[#c4a484]/30 block mb-4">02</span>
+                        <h3 class="font-bold text-xl mb-3">設計提案</h3>
+                        <p class="text-gray-500 text-sm">提供專業草圖或現場織樣確認。</p>
+                    </div>
+                    <div class="text-center p-8 bg-white rounded-3xl shadow-sm">
+                        <span class="text-4xl font-bold text-[#c4a484]/30 block mb-4">03</span>
+                        <h3 class="font-bold text-xl mb-3">手工製作</h3>
+                        <p class="text-gray-500 text-sm">進入實際織造階段，專注每一吋細節。</p>
+                    </div>
+                    <div class="text-center p-8 bg-white rounded-3xl shadow-sm">
+                        <span class="text-4xl font-bold text-[#c4a484]/30 block mb-4">04</span>
+                        <h3 class="font-bold text-xl mb-3">成品交付</h3>
+                        <p class="text-gray-500 text-sm">最終檢驗與精美包裝，準時寄送。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 產品訂購分頁 -->
+        <section id="order" class="page-content py-20 px-6">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <img src="img/5_1.bmp" alt="訂購引導" class="rounded-3xl shadow-xl" onerror="this.src='https://via.placeholder.com/800x600?text=Ordering+Guide'">
+                </div>
+                <div class="lg:w-1/2 space-y-10">
+                    <h2 class="text-3xl font-bold">產品訂購</h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <i class="fas fa-th-list text-[#c4a484] mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">商品目錄</h4>
+                                <p class="text-gray-500">按類別（如居家裝飾、穿搭配件）分類，標示詳細規格。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <i class="fas fa-shield-check text-[#c4a484] mt-1"></i>
+                            <div>
+                                <h4 class="font-bold">購物須知</h4>
+                                <p class="text-gray-500">包含付款方式、物流選項及退換貨原則保障。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bg-stone-900 text-white px-10 py-4 rounded-xl hover:bg-[#c4a484] transition">立即選購</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 織品小常識分頁 -->
+        <section id="knowledge" class="page-content py-20 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <img src="img/6_1.bmp" alt="常識" class="mx-auto mb-6 h-20" onerror="this.style.display='none'">
+                    <h2 class="text-3xl font-bold">織品小常識</h2>
+                    <p class="text-gray-500 mt-2">增加對纖維材質的了解，提升生活質感</p>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100">
+                        <h3 class="text-[#c4a484] font-bold text-xl mb-4">纖維介紹</h3>
+                        <p class="text-gray-600 leading-loose">了解各類物材質的特性（如羊毛、蠶絲、棉麻），能幫助您在不同場合選擇最舒適的織物。手作織品因其纖維特性，具備更好的溫感調節。</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100">
+                        <h3 class="text-[#c4a484] font-bold text-xl mb-4">洗滌與保養</h3>
+                        <p class="text-gray-600 leading-loose">適當的清潔方式能延長手作織品的壽命。我們建議中性洗劑手洗，並平鋪陰乾，避免陽光直射造成褪色。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white border-t py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
+            <div>
+                <img src="img/0_2.bmp" alt="Orita" class="h-10 mb-6" onerror="this.src='https://via.placeholder.com/150x50?text=Orita'">
+                <p class="text-gray-400 text-sm max-w-sm italic">
+                    透過織田工坊的專業～讓每件織品成為精品！
+                </p>
+            </div>
+            <div class="text-sm space-y-2">
+                <p class="font-bold text-gray-800">織田工坊 Zhi-Tian</p>
+                <p><i class="fas fa-phone mr-2 text-[#c4a484]"></i> 0958-353388</p>
+                <p><i class="fab fa-line mr-2 text-[#c4a484]"></i> ID : 23806988</p>
+                <p><i class="fas fa-map-marker-alt mr-2 text-[#c4a484]"></i> 408 台中市南屯區保安六街139號8F-3</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t text-center text-xs text-gray-400">
+            &copy; 2025 織田工坊. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 分頁切換邏輯
+        function showPage(pageId) {
+            // 隱藏所有頁面
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            // 顯示指定頁面
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+            
+            // 更新導覽列狀態
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('onclick').includes(`'${pageId}'`)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 滾動到頂部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 關閉行動版選單
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // 行動版選單切換
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // 初始化：顯示首頁
+        window.onload = function() {
+            showPage('home');
+        }
+    </script>
+</body>
+</html>
